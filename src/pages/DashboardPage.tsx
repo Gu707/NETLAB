@@ -12,12 +12,15 @@ export function DashboardPage() {
   const track = trackService.all()[0]
   const { percent, done, total } = trackService.progress(track, student)
   const next = trackService.pending(track, student)
+  const level = studentService.level(student)
+  const unlocked = studentService.achievements(student)
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-extrabold tracking-tight">Olá, {student.name}!</h1>
         <p className="text-muted">Sua jornada em redes {done ? 'continua' : 'começa agora'}.</p>
+        <p className="font-semibold">Nível {level.number}: {level.name}</p>
       </div>
       <Card>
         <h2 className="text-2xl font-bold">{track.title}</h2>
@@ -32,7 +35,7 @@ export function DashboardPage() {
       <div className="grid grid-cols-3 gap-3">
         <StatCard icon={Zap} value={student.xp} label="XP" />
         <StatCard icon={Flame} value={student.currentStreak} label="Dias seguidos" />
-        <StatCard icon={Trophy} value={student.achievements.length} label="Conquistas" />
+        <StatCard icon={Trophy} value={unlocked.length} label="Conquistas" />
       </div>
       <section className="space-y-3">
         <h2 className="text-xl font-bold">Próximas atividades</h2>
@@ -42,7 +45,7 @@ export function DashboardPage() {
       </section>
       <section>
         <h2 className="text-xl font-bold">Conquistas recentes</h2>
-        <p className="text-muted">Nenhuma ainda. Elas chegam com as primeiras aulas.</p>
+        <p className="text-muted">{unlocked.map((a) => a.title).join(' · ') || 'Nenhuma ainda. Conclua sua primeira aula.'}</p>
       </section>
     </div>
   )

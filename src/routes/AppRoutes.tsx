@@ -1,5 +1,8 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from '../components/layout/AppLayout'
+import { ChallengePage } from '../pages/ChallengePage'
+import { LessonPage } from '../pages/LessonPage'
+import { UnitPage } from '../pages/UnitPage'
 import { DashboardPage } from '../pages/DashboardPage'
 import { SoonPage } from '../pages/SoonPage'
 import { TrackPage } from '../pages/TrackPage'
@@ -14,7 +17,9 @@ export function AppRoutes() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/trilhas" element={<TracksPage />} />
           <Route path="/trilhas/:trackId" element={<TrackPage />} />
-          <Route path="/aulas/:lessonId" element={<SoonPage title="Aula" />} />
+          <Route path="/aulas/:lessonId" element={<LessonPage />} />
+          <Route path="/unidades/:unitId" element={<UnitPage />} />
+          <Route path="/desafios/:challengeId" element={<ChallengePage />} />
           <Route path="/perfil" element={<SoonPage title="Perfil" />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Route>

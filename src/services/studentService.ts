@@ -1,15 +1,71 @@
+import { achievements, levels, XP } from '../config/game'
+import { tracks } from '../data/tracks'
 import type { Student } from '../types'
 
 const KEY = 'netlab:student:v1'
-const newStudent: Student = { name: 'estudante', xp: 0, currentStreak: 0, completedLessons: [], achievements: [] }
+const newStudent: Student = {
+  name: 'estudante', xp: 0, currentStreak: 0, longestStreak: 0, totalStudyDays: 0,
+  lastStudyDate: '', completedLessons: [], completedChallenges: [],
+}
 
-// Somente leitura por enquanto; a gravação entra no bloco 2.
+// Data local (não UTC), para o dia virar à meia-noite do aluno.
+const day = (offset = 0) => {
+  const d = new Date()
+  d.setDate(d.getDate() + offset)
+  return d.toLocaleDateString('sv-SE')
+}
+const units = () => tracks.flatMap((t) => t.modules.flatMap((m) => m.units))
+const doneUnits = (s: Student) => units().filter((u) => u.lessons.every((l) => s.completedLessons.includes(l.id)))
+
+function read(): Student {
+  try {
+    return { ...newStudent, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
+  } catch {
+    return newStudent
+  }
+}
+
+function save(s: Student) {
+  if (s.lastStudyDate !== day()) {
+    s.currentStreak = s.lastStudyDate === day(-1) ? s.currentStreak + 1 : 1
+    s.longestStreak = Math.max(s.longestStreak, s.currentStreak)
+    s.totalStudyDays += 1
+    s.lastStudyDate = day()
+  }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s))
+  } catch {
+    // armazenamento bloqueado: o progresso não é mantido
+  }
+}
+
 export const studentService = {
   load(): Student {
-    try {
-      return { ...newStudent, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return newStudent
-    }
+    const s = read()
+    const alive = s.lastStudyDate === day() || s.lastStudyDate === day(-1)
+    return alive ? s : { ...s, currentStreak: 0 }
   },
+  completeActivity(id: string) {
+    const s = read()
+    if (s.completedChallenges.includes(id)) return 0
+    s.completedChallenges = [...s.completedChallenges, id]
+    s.xp += XP.activity
+    save(s)
+    return XP.activity
+  },
+  completeLesson(id: string) {
+    const s = read()
+    if (s.completedLessons.includes(id)) return 0
+    const before = doneUnits(s).length
+    s.completedLessons = [...s.completedLessons, id]
+    const gained = XP.lesson + (doneUnits(s).length - before) * XP.unit
+    s.xp += gained
+    save(s)
+    return gained
+  },
+  level(s: Student) {
+    const i = levels.filter((l) => s.xp >= l.xp).length - 1
+    return { number: i + 1, ...levels[i] }
+  },
+  achievements: (s: Student) => achievements.filter((a) => a.unlocked(s, doneUnits(s).length)),
 }

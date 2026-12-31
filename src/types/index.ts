@@ -7,6 +7,16 @@ export type Student = {
   xp: number
   currentStreak: number
   completedLessons: string[]
-  achievements: string[]
+  completedChallenges: string[]
+  longestStreak: number
+  totalStudyDays: number
+  lastStudyDate: string
 }
 export type LessonStatus = 'done' | 'current' | 'locked'
+
+export type Activity = { id: string; question: string; explanation: string } & (
+  | { kind: 'choice'; label: 'Múltipla escolha' | 'Verdadeiro ou falso' | 'Identificação'; options: string[]; answer: string }
+  | { kind: 'match'; pairs: [string, string][] }
+  | { kind: 'order'; items: string[] }
+)
+export type LessonContent = { text: string; example: string; activities: Activity[] }
