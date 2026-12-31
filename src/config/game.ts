@@ -1,14 +1,14 @@
 import type { Student } from "../types";
 
-export const XP = { activity: 10, lesson: 50, unit: 100 };
+export const XP = { activity: 10, unit: 100 };
 
 export const levels = [
   { xp: 0, name: "Iniciante em Redes" },
-  { xp: 150, name: "Explorador Digital" },
-  { xp: 400, name: "Técnico de Redes" },
-  { xp: 700, name: "Analista de Redes" },
-  { xp: 1100, name: "Especialista em Infraestrutura" },
-  { xp: 1600, name: "Arquiteto de Redes" },
+  { xp: 1700, name: "Explorador Digital" },
+  { xp: 4200, name: "Técnico de Redes" },
+  { xp: 6000, name: "Analista de Redes" },
+  { xp: 8500, name: "Especialista em Infraestrutura" },
+  { xp: 11000, name: "Arquiteto de Redes" },
 ];
 
 export const achievements: {

@@ -8,4 +8,5 @@ Aprenda redes. Conecte conhecimentos. Evolua.
     npm run lint && npm run build && npm run preview
 
 ## Estado
-MVP completo (10 etapas), com conteúdo de demonstração.
+MVP completo (10 etapas). Módulo 1 da trilha disponível; módulos 2 a 10 em breve.
+Conteúdo baseado em Tanenbaum, Feamster e Wetherall, Redes de Computadores, 6ª ed.

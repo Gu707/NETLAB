@@ -27,6 +27,7 @@ export function TrackPage() {
             {i + 1}. {m.title}
           </h2>
           <p className="text-muted">{m.description}</p>
+          {!m.units.length && <p className="font-semibold">Em breve</p>}
           {m.units.map((u) => (
             <div key={u.id} className="space-y-2">
               <h3 className="text-sm font-semibold">

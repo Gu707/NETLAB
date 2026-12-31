@@ -30,7 +30,12 @@ export type Student = {
 };
 export type LessonStatus = "done" | "current" | "locked";
 
-export type Activity = { id: string; question: string; explanation: string } & (
+export type Activity = {
+  id: string;
+  question: string;
+  explanation: string;
+  hint?: string;
+} & (
   | {
       kind: "choice";
       label: "Múltipla escolha" | "Verdadeiro ou falso" | "Identificação";
@@ -41,6 +46,9 @@ export type Activity = { id: string; question: string; explanation: string } & (
   | { kind: "order"; items: string[] }
 );
 export type LessonContent = {
+  objective: string;
+  summary: string;
+  source: string;
   text: string;
   example: string;
   activities: Activity[];

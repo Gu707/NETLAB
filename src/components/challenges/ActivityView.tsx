@@ -3,6 +3,14 @@ import type { Activity } from "../../types";
 
 const same = (a: string[], b: string[]) =>
   a.length === b.length && a.every((v, i) => v === b[i]);
+const shuffle = (list: string[]) => {
+  const r = [...list];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+};
 const btn =
   "cursor-pointer rounded-xl bg-accent px-5 py-3 font-bold text-[#171717]";
 
@@ -14,6 +22,13 @@ export function ActivityView({
   onSolved: () => void;
 }) {
   const [choice, setChoice] = useState("");
+  const [options] = useState(() =>
+    a.kind !== "choice"
+      ? []
+      : a.label === "Verdadeiro ou falso"
+        ? a.options
+        : shuffle(a.options),
+  );
   const [matches, setMatches] = useState<string[]>([]);
   // começa fora de ordem (rotação)
   const [order, setOrder] = useState(
@@ -58,7 +73,7 @@ export function ActivityView({
           {a.question}
         </legend>
         {a.kind === "choice" &&
-          a.options.map((o) => (
+          options.map((o) => (
             <label
               key={o}
               className="flex cursor-pointer gap-3 rounded-xl border border-line p-3"
@@ -129,7 +144,10 @@ export function ActivityView({
           <p className="font-bold">✓ Resposta correta. {a.explanation}</p>
         )}
         {result === "no" && (
-          <p>✗ Resposta incorreta. {a.explanation} Tente novamente.</p>
+          <p>
+            ✗ Resposta incorreta. {a.hint ?? "Releia a explicação e o exemplo."}{" "}
+            Tente novamente.
+          </p>
         )}
       </div>
       {result !== "ok" && (

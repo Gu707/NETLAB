@@ -43,7 +43,7 @@ function LessonFlow({ id }: { id: string }) {
       </Card>
     );
 
-  const { text, example, activities } = content[id];
+  const { objective, summary, source, text, example, activities } = content[id];
   const total = activities.length + 2;
   const activity = activities[step - 2];
   const finished = step === total;
@@ -76,6 +76,7 @@ function LessonFlow({ id }: { id: string }) {
       <Card className="space-y-4">
         {step === 0 && (
           <>
+            <p className="text-muted">Objetivo: {objective}</p>
             <h2 className="font-bold">Explicação</h2>
             <p className="text-xl">{text}</p>
           </>
@@ -97,7 +98,13 @@ function LessonFlow({ id }: { id: string }) {
             }}
           />
         )}
-        {finished && <h2 className="text-2xl font-bold">✓ Aula concluída</h2>}
+        {finished && (
+          <>
+            <h2 className="text-2xl font-bold">✓ Aula concluída</h2>
+            <p>{summary}</p>
+            <p className="text-sm text-muted">Fonte: {source}</p>
+          </>
+        )}
         <p role="status" className="font-bold">
           {(solved || finished) && message}
         </p>

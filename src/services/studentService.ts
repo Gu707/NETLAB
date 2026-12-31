@@ -2,7 +2,8 @@ import { achievements, levels, XP } from "../config/game";
 import { tracks } from "../data/tracks";
 import type { Student } from "../types";
 
-const KEY = "netlab:student:v1";
+const KEY = "netlab:student:v2";
+const OLD_KEY = "netlab:student:v1";
 const newStudent: Student = {
   name: "estudante",
   xp: 0,
@@ -29,7 +30,11 @@ const doneUnits = (s: Student) =>
 
 function read(): Student {
   try {
-    return { ...newStudent, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+    const saved = localStorage.getItem(KEY);
+    if (saved) return { ...newStudent, ...JSON.parse(saved) };
+    // progresso da demonstração não vale para a trilha nova: só o nome é mantido
+    const old = JSON.parse(localStorage.getItem(OLD_KEY) ?? "{}");
+    return { ...newStudent, name: old.name ?? newStudent.name };
   } catch {
     return newStudent;
   }
@@ -62,6 +67,7 @@ export const studentService = {
   reset() {
     try {
       localStorage.removeItem(KEY);
+      localStorage.removeItem(OLD_KEY);
     } catch {
       // armazenamento bloqueado: não há o que apagar
     }
@@ -93,7 +99,13 @@ export const studentService = {
     if (s.completedLessons.includes(id)) return 0;
     const before = doneUnits(s).length;
     s.completedLessons = [...s.completedLessons, id];
-    const gained = XP.lesson + (doneUnits(s).length - before) * XP.unit;
+    const reward =
+      units()
+        .flatMap((u) => u.lessons)
+        .find((l) => l.id === id)?.xpReward ?? 0;
+    // a unidade do desafio não soma bônus: o desafio já vale mais
+    const bonus = id.startsWith("challenge") ? 0 : XP.unit;
+    const gained = reward + (doneUnits(s).length - before) * bonus;
     s.xp += gained;
     save(s);
     return gained;
