@@ -8,4 +8,4 @@ Aprenda redes. Conecte conhecimentos. Evolua.
     npm run lint && npm run build && npm run preview
 
 ## Estado
-Bloco 2 (aulas, desafios, gamificação e persistência). Próximo: bloco 3 (perfil e acabamento).
+MVP completo (10 etapas), com conteúdo de demonstração.

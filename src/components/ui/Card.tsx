@@ -1,5 +1,13 @@
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes } from "react";
 
-export function Card({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={`rounded-2xl border border-line bg-surface p-6 ${className}`} {...props} />
+export function Card({
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={`rounded-2xl border border-line bg-surface p-6 ${className}`}
+      {...props}
+    />
+  );
 }
