@@ -8,4 +8,4 @@ Aprenda redes. Conecte conhecimentos. Evolua.
     npm run lint && npm run build && npm run preview
 
 ## Estado
-Etapa 1 (Fundação). Próxima: Etapa 2 (Navegação).
+Bloco 1 (etapas 1 a 4). Próximo: bloco 2 (aulas, desafios e gamificação).
