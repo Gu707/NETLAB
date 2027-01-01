@@ -78,13 +78,17 @@ function LessonFlow({ id }: { id: string }) {
           <>
             <p className="text-muted">Objetivo: {objective}</p>
             <h2 className="font-bold">Explicação</h2>
-            <p className="text-xl">{text}</p>
+            <p className="text-xl">
+              <span className="whitespace-pre-line">{text}</span>
+            </p>
           </>
         )}
         {step === 1 && (
           <>
             <h2 className="font-bold">Exemplo</h2>
-            <p className="text-xl">{example}</p>
+            <p className="text-xl">
+              <span className="whitespace-pre-line">{example}</span>
+            </p>
           </>
         )}
         {activity && (

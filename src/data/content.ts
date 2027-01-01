@@ -358,4 +358,454 @@ export const content: Record<string, LessonContent> = {
       ),
     ],
   },
+  "lesson-02-01-01": {
+    objective:
+      "citar os principais objetivos de projeto de um protocolo de rede.",
+    source: "cap. 1, seção 1.5.1",
+    text: "Redes são feitas de peças que falham. Confiabilidade é funcionar bem mesmo assim: informações redundantes permitem detectar ou até corrigir erros, e o roteamento busca outro caminho quando um enlace cai.\n\nOs recursos são limitados e compartilhados. Controle de fluxo impede que um transmissor rápido afogue um receptor lento. Congestionamento é a sobrecarga da própria rede. Um projeto que continua bom quando a rede cresce é escalável.\n\nA rede também precisa evoluir sem ser refeita e se proteger: confidencialidade contra bisbilhotagem, autenticação contra impostores e integridade contra alterações.",
+    example:
+      "Confiabilidade: um cabo entre duas cidades rompe e os pacotes passam a seguir por outra rota.\n\nControle de fluxo: um servidor reduz o envio porque o celular do outro lado não está dando conta.",
+    summary:
+      "Confiabilidade, alocação de recursos, capacidade de evolução e segurança.",
+    activities: [
+      m(
+        base(
+          "q2-01",
+          "Associe o mecanismo ao problema.",
+          "Quem está sobrecarregado: o receptor ou a rede?",
+          "Cada mecanismo resolve um problema distinto.",
+        ),
+        [
+          ["Controle de fluxo", "Receptor lento"],
+          ["Roteamento", "Enlace com defeito no caminho"],
+          ["Detecção de erros", "Bits alterados por ruído"],
+        ],
+      ),
+      c(
+        base(
+          "q2-02",
+          "O que significa um projeto ser escalável?",
+          "Pense em crescimento.",
+          "Escalável é o que continua funcionando bem quando a rede cresce.",
+        ),
+        [
+          "Funciona bem quando a rede cresce",
+          "Nunca perde um único bit",
+          "Usa apenas um tipo de cabo",
+        ],
+      ),
+      c(
+        base(
+          "q2-03",
+          "Alguém finge ser o seu banco. Qual propriedade defende contra isso?",
+          "A questão é quem está do outro lado.",
+          "Autenticação verifica a identidade.",
+        ),
+        ["Autenticação", "Confidencialidade", "Controle de fluxo"],
+      ),
+      tf(
+        base(
+          "q2-04",
+          "Congestionamento e controle de fluxo são o mesmo problema.",
+          "Um envolve a rede toda.",
+          "Congestionamento sobrecarrega a rede; controle de fluxo protege o receptor.",
+        ),
+        false,
+      ),
+    ],
+  },
+  "lesson-02-01-02": {
+    objective: "diferenciar camada, protocolo e interface.",
+    source: "cap. 1, seção 1.5.2",
+    text: "Para reduzir a complexidade, a rede é dividida em camadas. Cada uma oferece serviços à camada de cima e esconde como faz isso.\n\nUm protocolo é o conjunto de regras da conversa entre a camada n de uma máquina e a camada n de outra. Essas duas partes são chamadas de pares. Já a interface fica entre camadas vizinhas da mesma máquina.\n\nA conversa entre pares é virtual: os dados descem pelas camadas, atravessam o meio físico e sobem no destino. O conjunto de camadas e protocolos é a arquitetura de rede.",
+    example:
+      "Duas diretoras de países diferentes combinam um contrato. Cada uma fala com seu tradutor, e os tradutores falam entre si num idioma comum.\n\nSe os tradutores trocarem o idioma comum, as diretoras não precisam mudar nada.",
+    summary:
+      "Protocolo liga pares; interface liga camadas vizinhas; camadas escondem detalhes.",
+    activities: [
+      m(
+        base(
+          "q2-05",
+          "Associe o termo à definição.",
+          "Horizontal ou vertical?",
+          "Protocolo é horizontal; interface é vertical.",
+        ),
+        [
+          ["Protocolo", "Regras entre pares"],
+          ["Interface", "Fronteira entre camadas vizinhas"],
+          ["Arquitetura", "Conjunto de camadas e protocolos"],
+        ],
+      ),
+      tf(
+        base(
+          "q2-06",
+          "Os dados passam direto da camada 4 de uma máquina para a camada 4 da outra.",
+          "Pense no meio físico.",
+          "Eles descem, cruzam o meio físico e sobem.",
+        ),
+        false,
+      ),
+      c(
+        base(
+          "q2-07",
+          "Qual é uma vantagem de interfaces claras?",
+          "Pense em substituir uma peça.",
+          "Uma camada pode ser trocada mantendo o mesmo serviço.",
+        ),
+        [
+          "Trocar uma camada sem refazer as outras",
+          "Dispensar o meio físico",
+          "Eliminar todos os erros",
+        ],
+      ),
+      c(
+        base(
+          "q2-08",
+          "O que são pares (peers)?",
+          "Estão no mesmo nível.",
+          "São as entidades da mesma camada em máquinas diferentes.",
+        ),
+        [
+          "Entidades da mesma camada em máquinas diferentes",
+          "Duas camadas vizinhas de uma máquina",
+          "Dois cabos do mesmo enlace",
+        ],
+      ),
+    ],
+  },
+  "lesson-02-01-03": {
+    objective: "descrever o encapsulamento de uma mensagem.",
+    source: "cap. 1, seção 1.5.2",
+    text: "Ao descer pelas camadas, a mensagem ganha informações de controle. Em geral é um cabeçalho, que pode trazer endereços, números de sequência ou tamanho.\n\nA camada 3 costuma ter um tamanho máximo. Mensagens grandes são divididas em pacotes, cada um com seu cabeçalho. A camada 2 acrescenta cabeçalho e também um final.\n\nNo destino acontece o inverso: cada camada lê e retira a sua parte. A camada n não recebe os cabeçalhos das camadas abaixo dela.",
+    example:
+      "É como pôr uma carta num envelope, o envelope numa caixa e a caixa num malote, cada um com sua etiqueta.\n\nUm relatório grande é dividido em partes numeradas, para o destino remontar na ordem certa.",
+    summary:
+      "Na descida acrescentam-se cabeçalhos; na subida eles são retirados.",
+    activities: [
+      o(
+        base(
+          "q2-09",
+          "Ordene o caminho de uma mensagem.",
+          "Primeiro desce, depois sobe.",
+          "A transmissão física fica no meio.",
+        ),
+        [
+          "A aplicação cria a mensagem",
+          "As camadas acrescentam cabeçalhos",
+          "Os bits cruzam o meio físico",
+          "O destino retira os cabeçalhos",
+        ],
+      ),
+      c(
+        base(
+          "q2-10",
+          "Para que serve um número de sequência?",
+          "Pense em várias partes.",
+          "Ele permite recolocar as partes em ordem.",
+        ),
+        [
+          "Manter a ordem das partes",
+          "Aumentar a potência do sinal",
+          "Identificar o fabricante do cabo",
+        ],
+      ),
+      tf(
+        base(
+          "q2-11",
+          "A camada 2 pode acrescentar um cabeçalho e um final.",
+          "Um quadro tem duas pontas.",
+          "Ela coloca informação no início e no fim.",
+        ),
+        true,
+      ),
+      tf(
+        base(
+          "q2-12",
+          "A aplicação de destino recebe todos os cabeçalhos das camadas inferiores.",
+          "Quem lê cada cabeçalho?",
+          "Cada camada retira o seu antes de entregar acima.",
+        ),
+        false,
+      ),
+    ],
+  },
+  "lesson-02-01-04": {
+    objective:
+      "comparar serviços com e sem conexão e separar serviço de protocolo.",
+    source: "cap. 1, seções 1.5.3 a 1.5.5",
+    text: "O serviço orientado a conexões lembra o telefone: estabelece, usa e libera. O não orientado a conexões lembra o correio: cada mensagem leva o endereço completo e segue por conta própria.\n\nUm serviço confiável não perde dados, em geral graças a confirmações. Isso custa tempo. Arquivos pedem confiabilidade; voz ao vivo prefere um pequeno ruído a um atraso. Serviço sem conexão e sem confirmação é chamado de datagrama.\n\nServiço é o que uma camada oferece à de cima, por operações como CONNECT, SEND e RECEIVE. Protocolo são as regras entre pares para realizar esse serviço.",
+    example:
+      "Baixar um instalador: todos os bytes precisam chegar, na ordem.\n\nChamada de voz: repetir um trecho atrasado atrapalharia mais que perdê-lo.",
+    summary:
+      "Conexão e confiabilidade dependem da necessidade. Serviço diz o quê; protocolo, como conversar.",
+    activities: [
+      m(
+        base(
+          "q2-13",
+          "Associe a analogia ou ideia.",
+          "Telefone precisa de ligação.",
+          "Telefone, correio e regras entre pares.",
+        ),
+        [
+          ["Telefone", "Orientado a conexões"],
+          ["Correio", "Sem conexão"],
+          ["Protocolo", "Regras entre pares"],
+        ],
+      ),
+      c(
+        base(
+          "q2-14",
+          "Qual aplicação mais precisa de entrega confiável?",
+          "Qual não tolera um byte errado?",
+          "Um arquivo incompleto não serve.",
+        ),
+        ["Transferência de arquivo", "Voz ao vivo", "Videoconferência ao vivo"],
+      ),
+      o(
+        base(
+          "q2-15",
+          "Ordene o uso de um serviço com conexão.",
+          "Como numa ligação.",
+          "Estabelecer, usar e liberar.",
+        ),
+        ["CONNECT", "SEND", "DISCONNECT"],
+      ),
+      tf(
+        base(
+          "q2-16",
+          "Dá para trocar o protocolo sem mudar o serviço visível ao usuário.",
+          "Eles são independentes.",
+          "Serviço e protocolo são independentes.",
+        ),
+        true,
+      ),
+    ],
+  },
+  "lesson-02-02-01": {
+    objective:
+      "listar as sete camadas OSI e explicar por que seus protocolos não se impuseram.",
+    source: "cap. 1, seções 1.6.1 e 1.6.3",
+    text: "O modelo OSI, da ISO, tem sete camadas. De baixo para cima: física, enlace, rede, transporte, sessão, apresentação e aplicação.\n\nSua grande contribuição é separar com clareza serviço, interface e protocolo. Por isso ainda é muito útil para estudar redes.\n\nOs protocolos OSI, porém, chegaram quando o TCP/IP já era usado, eram complexos e tiveram implementações iniciais ruins. Sessão e apresentação são quase vazias.",
+    example:
+      "Ao dizer que há um problema na camada física, um técnico pensa em cabo, sinal ou conector.\n\nJá um endereço de rede incorreto é assunto da camada de rede.",
+    summary:
+      "OSI: sete camadas, ótimo como modelo; seus protocolos quase não são usados.",
+    activities: [
+      o(
+        base(
+          "q2-17",
+          "Ordene as camadas OSI de baixo para cima.",
+          "Comece pelos sinais.",
+          "Física, enlace, rede, transporte, sessão, apresentação, aplicação.",
+        ),
+        [
+          "Física",
+          "Enlace",
+          "Rede",
+          "Transporte",
+          "Sessão",
+          "Apresentação",
+          "Aplicação",
+        ],
+      ),
+      c(
+        base(
+          "q2-18",
+          "Qual é a principal contribuição do OSI?",
+          "São três conceitos.",
+          "Distinguir serviço, interface e protocolo.",
+        ),
+        [
+          "Separar serviço, interface e protocolo",
+          "Criar o protocolo IP",
+          "Inventar a fibra óptica",
+        ],
+      ),
+      c(
+        base(
+          "q2-19",
+          "Qual foi um motivo do fracasso dos protocolos OSI?",
+          "Pense no momento.",
+          "O TCP/IP já estava amplamente em uso.",
+        ),
+        [
+          "O TCP/IP já era muito usado",
+          "Tinham camadas de menos",
+          "Eram simples demais",
+        ],
+      ),
+      tf(
+        base(
+          "q2-20",
+          "Sessão e apresentação são as camadas mais movimentadas do OSI.",
+          "Lembre a crítica.",
+          "Elas estão praticamente vazias.",
+        ),
+        false,
+      ),
+    ],
+  },
+  "lesson-02-02-02": {
+    objective: "comparar o TCP/IP com o modelo de cinco camadas do livro.",
+    source: "cap. 1, seções 1.6.2, 1.6.4 e 1.6.5",
+    text: "O modelo TCP/IP tem enlace, internet, transporte e aplicação. A camada internet usa o IP para levar pacotes entre redes, sem conexão.\n\nNo transporte, o TCP é orientado a conexões e confiável; o UDP é sem conexão e não confiável. Na aplicação estão protocolos como HTTP, SMTP e DNS.\n\nSeu ponto forte são os protocolos; como modelo, não separa bem as camadas física e de enlace. O livro usa um híbrido de cinco: física, enlace, rede, transporte e aplicação.",
+    example:
+      "Ao abrir um site, o HTTP pede a página, o TCP a entrega sem falhas e o IP leva os pacotes.\n\nNo Wi-Fi de casa, o padrão 802.11 trabalha na camada de enlace e na física.",
+    summary:
+      "Estudaremos cinco camadas: física, enlace, rede, transporte e aplicação.",
+    activities: [
+      m(
+        base(
+          "q2-21",
+          "Associe o protocolo à camada.",
+          "O IP atravessa redes.",
+          "HTTP é aplicação, TCP transporte e IP rede.",
+        ),
+        [
+          ["HTTP", "Aplicação"],
+          ["TCP", "Transporte"],
+          ["IP", "Rede"],
+        ],
+      ),
+      o(
+        base(
+          "q2-22",
+          "Ordene o modelo de cinco camadas, de baixo para cima.",
+          "Os sinais ficam na base.",
+          "É o modelo usado no livro.",
+        ),
+        ["Física", "Enlace", "Rede", "Transporte", "Aplicação"],
+      ),
+      c(
+        base(
+          "q2-23",
+          "Qual protocolo é sem conexão e não garante entrega?",
+          "É de transporte.",
+          "O UDP.",
+        ),
+        ["UDP", "TCP", "SMTP"],
+      ),
+      tf(
+        base(
+          "q2-24",
+          "O TCP/IP original separa claramente as camadas física e de enlace.",
+          "Essa é uma das críticas.",
+          "Ele não faz essa distinção.",
+        ),
+        false,
+      ),
+    ],
+  },
+  "lesson-02-02-03": {
+    objective:
+      "diferenciar padrão de fato e de direito e reconhecer quem padroniza o quê.",
+    source: "cap. 1, seção 1.7",
+    text: "Padrões permitem que produtos de fabricantes diferentes conversem. Eles definem o necessário para a interoperabilidade, não todos os detalhes de implementação.\n\nUm padrão de fato se consagra pelo uso. Um padrão de direito é adotado por um órgão formal. O HTTP começou como o primeiro e depois foi padronizado.\n\nA ITU cuida de telecomunicações; a ISO, de padrões internacionais em muitas áreas; o IEEE 802, de redes como Ethernet (802.3) e Wi-Fi (802.11); a IETF publica os padrões da Internet em documentos chamados RFCs; o W3C, os da Web.",
+    example:
+      "Um notebook de uma marca entra no roteador de outra porque ambos seguem o 802.11.\n\nQuem quer saber como um protocolo da Internet funciona pode consultar a sua RFC.",
+    summary:
+      "Padrões garantem interoperabilidade: IEEE para LANs, IETF para a Internet, W3C para a Web.",
+    activities: [
+      m(
+        base(
+          "q2-25",
+          "Associe a organização à área.",
+          "O 802 é de um instituto de engenharia.",
+          "Cada órgão tem seu foco.",
+        ),
+        [
+          ["IEEE 802", "Ethernet e Wi-Fi"],
+          ["IETF", "Protocolos da Internet"],
+          ["W3C", "Padrões da Web"],
+        ],
+      ),
+      c(
+        base(
+          "q2-26",
+          "O que é um padrão de fato?",
+          "Nasce do uso.",
+          "Consagrou-se sem plano formal.",
+        ),
+        [
+          "Um padrão consagrado pelo uso",
+          "Um padrão criado por tratado",
+          "Um padrão secreto de uma empresa",
+        ],
+      ),
+      tf(
+        base(
+          "q2-27",
+          "RFCs são documentos ligados aos padrões da Internet.",
+          "Request For Comments.",
+          "A IETF publica em RFCs.",
+        ),
+        true,
+      ),
+      c(
+        base(
+          "q2-28",
+          "Qual número corresponde ao Wi-Fi?",
+          "O 802.3 é Ethernet.",
+          "802.11.",
+        ),
+        ["802.11", "802.3", "802.15"],
+      ),
+    ],
+  },
+  "challenge-02": {
+    objective: "aplicar camadas e protocolos a um caso, revisando o módulo 1.",
+    source: "cap. 1, seções 1.5 a 1.7",
+    text: "Cenário: numa escola, um aluno no Wi-Fi abre o portal, baixa uma apostila e depois faz uma chamada de voz.",
+    example:
+      "Sua tarefa: identificar camadas, serviços e o tipo de rede envolvidos.",
+    summary:
+      "Você ligou camadas, protocolos e serviços a um caso. No módulo 3: como os bits viajam.",
+    activities: [
+      m(
+        base(
+          "c2-01",
+          "Associe a necessidade à solução.",
+          "Confiável ou imediato?",
+          "Arquivo pede TCP; voz costuma tolerar perdas.",
+        ),
+        [
+          ["Baixar a apostila", "TCP"],
+          ["Voz ao vivo", "UDP"],
+          ["Acesso sem fio", "802.11"],
+        ],
+      ),
+      c(
+        base(
+          "c2-02",
+          "O Wi-Fi conecta, mas o sinal é muito fraco. Qual camada investigar primeiro?",
+          "Sinal é meio de transmissão.",
+          "Sinal é assunto da camada física.",
+        ),
+        ["Física", "Transporte", "Aplicação"],
+      ),
+      c(
+        base(
+          "c2-03",
+          "A escola é um único prédio. Como se classifica sua rede?",
+          "Revise o módulo 1.",
+          "Um prédio corresponde a uma LAN.",
+        ),
+        ["LAN", "PAN", "WAN"],
+      ),
+      o(
+        base(
+          "c2-04",
+          "Ordene o encapsulamento no envio.",
+          "Desça pelas camadas.",
+          "Aplicação, transporte, rede, enlace.",
+        ),
+        [
+          "Mensagem da aplicação",
+          "Cabeçalho de transporte",
+          "Cabeçalho de rede",
+          "Cabeçalho e final de enlace",
+        ],
+      ),
+    ],
+  },
 };
